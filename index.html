@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Small Business Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkgreen;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .card {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 5px;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: bold;
+            color: darkgreen;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input, select {
+            border: 1px solid #aaa;
+        }
+
+        button {
+            background: darkgreen;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: green;
+        }
+
+        .transaction {
+            background: #f5f5f5;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        .income {
+            color: green;
+        }
+
+        .expense {
+            color: red;
+        }
+
+        .delete-btn {
+            background: #c62828;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Small Business Manager</h1>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Money Received</h3>
+            <p id="income">₦0</p>
+        </div>
+
+        <div class="card">
+            <h3>Money Spent</h3>
+            <p id="expenses">₦0</p>
+        </div>
+
+        <div class="card">
+            <h3>Remaining Balance</h3>
+            <p id="balance">₦0</p>
+        </div>
+
+    </div>
+
+    <h2>Add Transaction</h2>
+
+    <form id="transactionForm">
+
+        <input
+            type="text"
+            id="description"
+            placeholder="Enter description"
+            required
+        >
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="Enter amount"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <select id="type">
+            <option value="income">Money Received</option>
+            <option value="expense">Money Spent</option>
+        </select>
+
+        <button type="submit">Add Transaction</button>
+
+    </form>
+
+    <h2>Transaction History</h2>
+
+    <div id="transactionList"></div>
+
+</div>
+
+<script>
+
+    let transactions = JSON.parse(
+        localStorage.getItem("transactions")
+    ) || [];
+
+    const form = document.getElementById("transactionForm");
+
+    function saveTransactions() {
+        localStorage.setItem(
+            "transactions",
+            JSON.stringify(transactions)
+        );
+    }
+
+    function updateDashboard() {
+
+        let totalIncome = 0;
+        let totalExpenses = 0;
+
+        transactions.forEach(function(transaction) {
+
+            if (transaction.type === "income") {
+                totalIncome += transaction.amount;
+            } else {
+                totalExpenses += transaction.amount;
+            }
+
+        });
+
+        let balance = totalIncome - totalExpenses;
+
+        document.getElementById("income").textContent =
+            "₦" + totalIncome.toLocaleString();
+
+        document.getElementById("expenses").textContent =
+            "₦" + totalExpenses.toLocaleString();
+
+        document.getElementById("balance").textContent =
+            "₦" + balance.toLocaleString();
+    }
+
+    function displayTransactions() {
+
+        const list = document.getElementById("transactionList");
+
+        list.innerHTML = "";
+
+        transactions.forEach(function(transaction, index) {
+
+            const item = document.createElement("div");
+
+            item.className = "transaction";
+
+            const description = document.createElement("strong");
+            description.textContent = transaction.description;
+
+            const details = document.createElement("p");
+            details.className = transaction.type;
+            details.textContent =
+                (transaction.type === "income" ? "+" : "-") +
+                "₦" + transaction.amount.toLocaleString();
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-btn";
+
+            deleteButton.onclick = function() {
+                deleteTransaction(index);
+            };
+
+            item.appendChild(description);
+            item.appendChild(details);
+            item.appendChild(deleteButton);
+
+            list.appendChild(item);
+
+        });
+
+        updateDashboard();
+    }
+
+    function deleteTransaction(index) {
+
+        transactions.splice(index, 1);
+
+        saveTransactions();
+
+        displayTransactions();
+    }
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const description =
+            document.getElementById("description").value.trim();
+
+        const amount =
+            Number(document.getElementById("amount").value);
+
+        const type =
+            document.getElementById("type").value;
+
+        if (description === "" || !Number.isFinite(amount) || amount <= 0) {
+            return;
+        }
+
+        const transaction = {
+            description: description,
+            amount: amount,
+            type: type
+        };
+
+        transactions.push(transaction);
+
+        saveTransactions();
+
+        displayTransactions();
+
+        form.reset();
+
+    });
+
+    displayTransactions();
+
+</script>
+
+</body>
+</html>
