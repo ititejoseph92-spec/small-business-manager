@@ -149,7 +149,9 @@
     </form>
 
     <h2>Transaction History</h2>
-
+    
+<button onclick="exportBackup()">Download Backup</button>
+    
     <div id="transactionList"></div>
 
 </div>
@@ -279,6 +281,25 @@
     });
 
     displayTransactions();
+    function exportBackup() {
+    const transactions = localStorage.getItem("transactions") || "[]";
+
+    const blob = new Blob([transactions], {
+        type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "small-business-manager-backup.json";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+    }
 
 </script>
 
