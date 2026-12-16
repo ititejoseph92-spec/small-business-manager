@@ -306,7 +306,45 @@
 
     URL.revokeObjectURL(url);
     }
+    function restoreBackup(event) {
+    const file = event.target.files[0];
 
+    if (!file) return;
+            const reader = new FileReader();
+
+    reader.onload = function(e) {
+        try {
+            const transactions = JSON.parse(e.target.result);
+                        if (!Array.isArray(transactions)) {
+                throw new Error("Invalid backup");
+        }
+                        const valid = transactions.every(item =>
+                item &&
+                typeof item === "object" &&
+                typeof item.description === "string" &&
+                Number.isFinite(Number(item.amount)) &&
+                Number(item.amount) >= 0 &&
+                ["income", "expense"].includes(item.type)
+            );
+                        if (!valid) {
+                throw new Error("Invalid transaction data");
+                        }
+                        if (!confirm("Restoring will replace your current records. Continue?")) {
+                return;
+                        }
+                        localStorage.setItem("transactions", JSON.stringify(transactions));
+
+            alert("Backup restored successfully!");
+            location.reload();
+                    } catch (error) {
+            alert("Invalid backup file. Your current records were not changed.");
+        }
+
+        event.target.value = "";
+    };
+
+    reader.readAsText(file);
+    }
 </script>
 
 </body>
