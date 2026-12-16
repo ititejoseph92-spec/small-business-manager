@@ -149,12 +149,18 @@
     </form>
 
     <h2>Transaction History</h2>
-    
-<button onclick="exportBackup()">Download Backup</button>
-    
-    <div id="transactionList"></div>
 
-</div>
+<button onclick="exportBackup()">Download Backup</button>
+
+<button onclick="document.getElementById('backupFile').click()">
+    Restore Backup
+</button>
+
+<input type="file" id="backupFile" accept=".json" style="display:none" onchange="restoreBackup(event)">
+
+<div id="transactionList"></div>
+
+
 
 <script>
 
