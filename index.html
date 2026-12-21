@@ -270,16 +270,22 @@
             return;
         }
 
+        
         const transaction = {
             description: description,
             amount: amount,
-            type: type
+            type: type,
             date: new Date().toISOString()
         };
 
         transactions.push(transaction);
 
         saveTransactions();
+
+        displayTransactions();
+
+        form.reset();
+
 
         displayTransactions();
 
