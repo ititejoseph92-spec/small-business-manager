@@ -1042,6 +1042,184 @@ $("backupFile").addEventListener("change", async function(event) {
 
   event.target.value = "";
 });
+  // ==============================
+// CUSTOMER MANAGEMENT
+// ==============================
+
+let customers = [];
+let editingCustomerId = null;
+
+function loadCustomers() {
+  try {
+    const saved = localStorage.getItem("smallBusinessManagerCustomersV1");
+    const data = saved ? JSON.parse(saved) : [];
+
+    return Array.isArray(data) ? data.filter(customer =>
+      customer &&
+      typeof customer.id === "string" &&
+      typeof customer.name === "string" &&
+      typeof customer.phone === "string"
+    ) : [];
+  } catch (error) {
+    console.error("Could not load customers:", error);
+    return [];
+  }
+}
+
+function saveCustomers() {
+  localStorage.setItem(
+    "smallBusinessManagerCustomersV1",
+    JSON.stringify(customers)
+  );
+}
+
+function displayCustomers() {
+  const list = document.getElementById("customerList");
+  const search = document.getElementById("customerSearch");
+
+  if (!list || !search) return;
+
+  const query = search.value.trim().toLowerCase();
+
+  const filtered = customers.filter(customer =>
+    customer.name.toLowerCase().includes(query) ||
+    customer.phone.toLowerCase().includes(query)
+  );
+
+  list.innerHTML = "";
+
+  if (filtered.length === 0) {
+    list.textContent = customers.length === 0
+      ? "No customers added yet."
+      : "No matching customers found.";
+    return;
+  }
+
+  filtered.forEach(customer => {
+    const item = document.createElement("div");
+    item.className = "transaction-item";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = customer.name;
+
+    const phone = document.createElement("p");
+    phone.textContent = customer.phone;
+
+    const email = document.createElement("p");
+    email.textContent = customer.email || "No email provided";
+
+    const address = document.createElement("p");
+    address.textContent = customer.address || "No address provided";
+
+    details.append(name, phone, email, address);
+
+    const actions = document.createElement("div");
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "Edit";
+    editButton.onclick = () => editCustomer(customer.id);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.onclick = () => deleteCustomer(customer.id);
+
+    actions.append(editButton, deleteButton);
+    item.append(details, actions);
+    list.appendChild(item);
+  });
+}
+
+function resetCustomerForm() {
+  document.getElementById("customerForm").reset();
+  editingCustomerId = null;
+
+  document.getElementById("customerSaveBtn").textContent = "Add customer";
+  document.getElementById("customerCancelBtn").classList.add("hidden");
+}
+
+function editCustomer(id) {
+  const customer = customers.find(item => item.id === id);
+  if (!customer) return;
+
+  editingCustomerId = id;
+
+  document.getElementById("customerName").value = customer.name;
+  document.getElementById("customerPhone").value = customer.phone;
+  document.getElementById("customerEmail").value = customer.email;
+  document.getElementById("customerAddress").value = customer.address;
+
+  document.getElementById("customerSaveBtn").textContent = "Save changes";
+  document.getElementById("customerCancelBtn").classList.remove("hidden");
+
+  document.getElementById("customerForm").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function deleteCustomer(id) {
+  const customer = customers.find(item => item.id === id);
+  if (!customer) return;
+
+  if (!confirm("Are you sure you want to delete this customer?")) {
+    return;
+  }
+
+  customers = customers.filter(item => item.id !== id);
+  saveCustomers();
+  displayCustomers();
+
+  if (editingCustomerId === id) {
+    resetCustomerForm();
+  }
+}
+
+document.getElementById("customerForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+
+  if (!name || !phone) {
+    alert("Please enter the customer's name and phone number.");
+    return;
+  }
+
+  if (editingCustomerId) {
+    const customer = customers.find(item => item.id === editingCustomerId);
+
+    if (customer) {
+      customer.name = name;
+      customer.phone = phone;
+      customer.email = email;
+      customer.address = address;
+    }
+  } else {
+    customers.push({
+      id: Date.now().toString() + Math.random().toString(36).slice(2),
+      name,
+      phone,
+      email,
+      address
+    });
+  }
+
+  saveCustomers();
+  resetCustomerForm();
+  displayCustomers();
+});
+
+document.getElementById("customerSearch").addEventListener("input", displayCustomers);
+
+document.getElementById("customerCancelBtn").addEventListener("click", resetCustomerForm);
+
+// Load saved customers
+customers = loadCustomers();
 
 function startApp() {
   transactions = safeLoad();
