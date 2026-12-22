@@ -558,6 +558,93 @@ footer {
 <section class="section">
   <div class="section-heading">
     <div>
+      
+<!-- CUSTOMER MANAGEMENT -->
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <h3>Customers</h3>
+      <p>Keep your customer information organised.</p>
+    </div>
+  </div>
+
+  <form id="customerForm">
+    <div class="form-grid">
+
+      <div class="field full">
+        <label for="customerName">Customer name</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Enter customer's full name"
+          maxlength="100"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="customerPhone">Phone number</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          placeholder="e.g. 08012345678"
+          maxlength="25"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="customerEmail">Email address</label>
+        <input
+          type="email"
+          id="customerEmail"
+          placeholder="Optional"
+          maxlength="150"
+        >
+      </div>
+
+      <div class="field full">
+        <label for="customerAddress">Address</label>
+        <input
+          type="text"
+          id="customerAddress"
+          placeholder="Optional customer address"
+          maxlength="200"
+        >
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="primary-btn" type="submit" id="customerSaveBtn">
+        Add customer
+      </button>
+
+      <button
+        class="secondary-btn hidden"
+        type="button"
+        id="customerCancelBtn"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+
+  <div style="margin-top:24px;">
+    <div class="field">
+      <label for="customerSearch">Find a customer</label>
+      <input
+        type="search"
+        id="customerSearch"
+        placeholder="Search by name or phone..."
+      >
+    </div>
+  </div>
+
+  <div class="transaction-list" id="customerList" style="margin-top:15px;">
+  </div>
+</section>
+      
       <h3>Transaction history</h3>
       <p>Keep track of everything your business earns and spends.</p>
     </div>
