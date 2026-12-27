@@ -1085,7 +1085,7 @@ function deleteCustomer(id) {
 
     if (String(activeCustomerId) === String(id)) {
         activeCustomerId = null;
-        $("customerProfileSection").style.display = "none";
+        $("customerProfileSection").classList.add("hidden");
     }
 
     refreshApp();
@@ -1165,7 +1165,7 @@ function showCustomerProfile(id) {
 
 $("closeProfile").addEventListener("click", function() {
     activeCustomerId = null;
-    $("customerProfileSection").style.display = "none";
+    $("customerProfileSection").classList.add("hidden");
 });
 
 function updateMonthlyReport() {
@@ -1311,7 +1311,7 @@ function startApp() {
         now.getFullYear() + "-" +
         String(now.getMonth() + 1).padStart(2, "0");
 
-    $("customerProfileSection").style.display = "none";
+    $("customerProfileSection").classList.add("hidden");
 
     refreshApp();
 }
