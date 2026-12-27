@@ -1,0 +1,75 @@
+{
+  "transactions": [
+    {
+      "id": "1797973088288c780e729bfe4b",
+      "description": "Sales",
+      "amount": 50000,
+      "type": "income",
+      "date": "2026-12-22",
+      "customerId": ""
+    },
+    {
+      "id": "179797310514679a1e435083a68",
+      "description": "Even",
+      "amount": 10000,
+      "type": "income",
+      "date": "2026-12-22",
+      "customerId": ""
+    },
+    {
+      "id": "1797974083946bfc1b774002198",
+      "description": "Explain",
+      "amount": 10000,
+      "type": "income",
+      "date": "2026-12-22",
+      "customerId": ""
+    },
+    {
+      "id": "1797974464270",
+      "description": "Food",
+      "amount": 2000,
+      "type": "payment",
+      "date": "2026-12-22",
+      "customerId": "1797974044797teztfunfmt9"
+    },
+    {
+      "id": "1797974531450",
+      "description": "Food",
+      "amount": 2000,
+      "type": "sale",
+      "date": "2026-12-22",
+      "customerId": "1797974044797teztfunfmt9"
+    },
+    {
+      "id": "1798400693144",
+      "description": "Sales",
+      "amount": 5000,
+      "type": "sale",
+      "date": "2026-12-27",
+      "customerId": "1798400685238"
+    }
+  ],
+  "customers": [
+    {
+      "id": "1797973000544l3845tk7wpr",
+      "name": "Joseph Itite",
+      "phone": "07037618567",
+      "email": "ititejoseph92@gmail.com",
+      "address": "Ogbomoso"
+    },
+    {
+      "id": "1797974044797teztfunfmt9",
+      "name": "John",
+      "phone": "07037618567",
+      "email": "ititejoseph92@gmail.com",
+      "address": "Ogbomoso"
+    },
+    {
+      "id": "1798400685238",
+      "name": "Ivy",
+      "phone": "09873098700",
+      "email": "goga@gmail.com",
+      "address": "Afejigba's Compound High School Area"
+    }
+  ]
+}
